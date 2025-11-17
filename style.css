@@ -1,0 +1,70 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #1e3c72, #2a5298);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+}
+
+.search-box {
+  margin-bottom: 30px;
+}
+
+input {
+  padding: 10px;
+  width: 60%;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  margin-left: 10px;
+  background: #00c6ff;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.weather-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid;
+  border-image: linear-gradient(45deg, #00f, #0ff) 1;
+  border-radius: 10px;
+  padding: 20px;
+  transition: transform 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.weather-card:hover {
+  transform: scale(1.03);
+}
+
+@media (min-width: 768px) {
+  .weather-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .weather-grid .weather-card:first-child {
+    grid-column: span 3;
+  }
+}
